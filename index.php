@@ -2,10 +2,12 @@
 
 session_start();
 
+// Include required PHP files
 require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/game.php';
 
 
+// Initialize game if it does not exist
 if (!isset($_SESSION['game'])) {
     $_SESSION['game'] = initializeGame();
 }
@@ -13,8 +15,10 @@ if (!isset($_SESSION['game'])) {
 $game = &$_SESSION['game'];
 
 
+// Handle submitted actions
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    // Handle disc placement
     if (isset($_POST['column'])) {
 
         $column = filter_var(
@@ -27,28 +31,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    
+
+    // Restart game while preserving scores
     if (isset($_POST['restart'])) {
 
         $scores = $game['scores'];
 
         $game = initializeGame();
+
         $game['scores'] = $scores;
     }
 
-    
+
+    // Reset game and scores
     if (isset($_POST['reset'])) {
+
         $game = initializeGame();
     }
 
-    
+
+    // Prevent form resubmission
     header('Location: index.php');
+
     exit;
 }
 
+
+// Game variables
 $board = $game['board'];
+
 $currentPlayer = $game['current_player'];
+
 $winner = $game['winner'];
+
 $gameOver = $game['game_over'];
 
 ?>
@@ -57,6 +72,7 @@ $gameOver = $game['game_over'];
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -64,13 +80,18 @@ $gameOver = $game['game_over'];
     <title>Connect Four</title>
 
     <link rel="stylesheet" href="assets/css/style.css">
+
 </head>
 
 <body>
 
 <main class="container">
 
+
+    <!-- Header -->
+
     <header>
+
         <p class="subtitle">THE CLASSIC STRATEGY GAME</p>
 
         <h1>CONNECT <span>FOUR</span></h1>
@@ -78,22 +99,31 @@ $gameOver = $game['game_over'];
         <p class="description">
             Four in a row. One winner.
         </p>
+
     </header>
 
 
-    
+    <!-- Scoreboard -->
 
     <section class="scoreboard">
+
+
+        <!-- Player 1 -->
 
         <div class="player red-player">
 
             <div class="player-info">
+
                 <span class="disc red"></span>
 
                 <div>
+
                     <h3>Player 1</h3>
+
                     <p>RED</p>
+
                 </div>
+
             </div>
 
             <strong>
@@ -103,15 +133,22 @@ $gameOver = $game['game_over'];
         </div>
 
 
+        <!-- Player 2 -->
+
         <div class="player yellow-player">
 
             <div class="player-info">
+
                 <span class="disc yellow"></span>
 
                 <div>
+
                     <h3>Player 2</h3>
+
                     <p>YELLOW</p>
+
                 </div>
+
             </div>
 
             <strong>
@@ -120,10 +157,11 @@ $gameOver = $game['game_over'];
 
         </div>
 
+
     </section>
 
 
-    
+    <!-- Game Status -->
 
     <div class="status">
 
@@ -149,15 +187,16 @@ $gameOver = $game['game_over'];
     </div>
 
 
-    
-   <section class="game-area">
+    <!-- Game Board -->
 
-    <?php require __DIR__ . '/includes/board.php'; ?>
+    <section class="game-area">
+
+        <?php require __DIR__ . '/includes/board.php'; ?>
 
     </section>
 
 
-    
+    <!-- Game Controls -->
 
     <div class="controls">
 
@@ -181,11 +220,17 @@ $gameOver = $game['game_over'];
     </div>
 
 
+    <!-- Footer -->
+
     <footer>
+
         BUILT WITH PHP · HTML · CSS
+
     </footer>
+
 
 </main>
 
 </body>
+
 </html>

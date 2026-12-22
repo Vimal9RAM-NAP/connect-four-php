@@ -1,3 +1,7 @@
+<?php
+// Board display
+?>
+
 <!-- Column Buttons -->
 
 <div class="column-controls">
@@ -10,7 +14,7 @@
                 type="submit"
                 name="column"
                 value="<?= $col ?>"
-                <?= $gameOver || $board[0][$col] !== 0 ? 'disabled' : '' ?>
+                <?= ($gameOver || $board[0][$col] !== 0) ? 'disabled' : '' ?>
             >
                 ↓
             </button>
@@ -22,7 +26,7 @@
 </div>
 
 
-<!-- Game Board -->
+<!-- Connect Four Board -->
 
 <div class="board">
 

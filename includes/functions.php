@@ -1,7 +1,8 @@
 <?php
 
-function countDirection($board, $row, $column, $rowStep, $columnStep, $player) {
-
+// Count matching discs in a particular direction
+function countDirection($board, $row, $column, $rowStep, $columnStep, $player)
+{
     $count = 0;
 
     $row += $rowStep;
@@ -14,7 +15,6 @@ function countDirection($board, $row, $column, $rowStep, $columnStep, $player) {
         $column < 7 &&
         $board[$row][$column] === $player
     ) {
-
         $count++;
 
         $row += $rowStep;
@@ -24,10 +24,13 @@ function countDirection($board, $row, $column, $rowStep, $columnStep, $player) {
     return $count;
 }
 
-function checkWin($board, $row, $column) {
 
+// Check whether a player has connected four discs
+function checkWin($board, $row, $column)
+{
     $player = $board[$row][$column];
 
+    // Horizontal, vertical, diagonal and reverse diagonal
     $directions = [
         [0, 1],
         [1, 0],
@@ -42,6 +45,7 @@ function checkWin($board, $row, $column) {
 
         $count = 1;
 
+        // Count in the forward direction
         $count += countDirection(
             $board,
             $row,
@@ -51,6 +55,7 @@ function checkWin($board, $row, $column) {
             $player
         );
 
+        // Count in the opposite direction
         $count += countDirection(
             $board,
             $row,
